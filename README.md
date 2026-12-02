@@ -29,17 +29,17 @@ toolchain. CI reads the minimum from `go.mod`, and `mise.toml` pins the same
 patched release.
 
 The dependency security refresh retains Gin 1.11.0 and JWT v5.3.0. The
-current graph selects Gosoline v0.69.4-0.20261119192118-ea1ab1cd583b,
-aligned with OpenTelemetry 1.47 and including its metric contract.
+current graph selects Gosoline v0.71.0, aligned with OpenTelemetry 1.47 and
+including the metric contract.
 The refresh updates the affected QUIC, OAuth, HTTP/2, gRPC,
 OpenTelemetry, AWS event-stream, compression, and Docker test-harness
 dependencies to their first fixed releases, including any newer versions
 required by that combined module graph.
 
-Before upgrading an application, select a Gosoline release that uses resource
-schema 1.43.0. Go can select a released version over the snapshot above.
-Gosoline v0.69.4 and v0.69.5 use schema 1.41.0, which conflicts with
-OpenTelemetry 1.47 when the OTLP tracer starts.
+When upgrading an application, make sure its resolved graph selects
+Gosoline v0.71.0 or a compatible later release. The older v0.69.4 and v0.69.5
+releases use resource schema 1.41.0, which conflicts with OpenTelemetry 1.47
+when the OTLP tracer starts.
 
 The current graph uses Brotli 1.2.7, Compress 1.20.4, x/net 0.62.0,
 OpenTelemetry API, SDK, log SDK, and both OTLP metric exporters 1.47.0,
@@ -48,10 +48,10 @@ exporters support map-valued attributes. Compression and telemetry updates may
 change malformed-input handling and exporter behavior; downstream integrations
 should validate their own traffic and collector configuration.
 
-The selected Gosoline revision also changes its guard interface, removes
-CrateDB support, changes Avro codec and S3 checksum behavior, and updates
-telemetry and compression. Its default Avro codec still has no map-allocation
-limit. Review [Gosoline's compatibility notes](https://github.com/justtrackio/gosoline/blob/ea1ab1cd583bd646cc4a4c45e9e7610695798653/README.md#requirements-and-upgrade-compatibility)
+Gosoline v0.71.0 also changes the guard interface, removes CrateDB support,
+changes Avro codec and S3 checksum behavior, and updates telemetry and
+compression. Its default Avro codec still has no map-allocation limit. Review
+[Gosoline's v0.71.0 compatibility notes](https://github.com/justtrackio/gosoline/blob/v0.71.0/README.md#requirements-and-upgrade-compatibility)
 before upgrading downstream integrations.
 
 Consumers should also review these changes in the selected dependency graph:
@@ -105,8 +105,8 @@ AWS config v1.29.0 is the first release that loads both `when_supported`
 defaults; an owned MinIO integration exercised a checksummed upload and
 validated download without compatibility overrides on the earlier graph.
 
-The selected Gosoline revision and OpenTelemetry SDK both use resource schema
-1.43.0. The provider regression test constructs the actual Gosoline tracer and
+Gosoline v0.71.0 and the OpenTelemetry SDK both use resource schema 1.43.0.
+The provider regression test constructs the actual Gosoline tracer and
 metric writer, exports a span and a metric with a string dimension over local
 OTLP HTTP and gRPC, and checks that both carry this schema. A separate
 exporter test checks nested map attributes and an integer histogram over both.
@@ -124,8 +124,8 @@ This is not a claim that the entire Gosoline dependency graph is free of
 advisories. An October 2026 source scan of the earlier v0.63.5 graph using Go
 1.26.10 reported `GO-2026-4518` (`pgproto3/v2`), `GO-2026-5004` (`pgx/v4`),
 and `GO-2026-5046`, `GO-2026-5047`, `GO-2026-5048` (`hamba/avro/v2`)
-through the earlier graph's database and test-environment dependencies. The
-selected Gosoline revision migrates away from the affected pgx/v4 and
+through the earlier graph's database and test-environment dependencies.
+Gosoline v0.71.0 migrates away from the affected pgx/v4 and
 `hamba/avro/v2` paths, but its Avro fork still has no default map-allocation
 limit. Do not treat a clean source scan as evidence that this allocation risk
 or the entire transitive dependency graph is resolved. `GO-2026-5932` was a
