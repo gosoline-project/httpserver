@@ -33,7 +33,7 @@ func modifyInput(ctx context.Context, input any) error {
 	}
 
 	value := reflect.ValueOf(input)
-	if value.Kind() == reflect.Ptr {
+	if value.Kind() == reflect.Pointer {
 		if value.IsNil() {
 			return nil
 		}

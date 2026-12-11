@@ -113,7 +113,7 @@ func (r *serverMetricRecorder) buildGaugeDatum(metricName string, value int64) *
 		Priority:   metric.PriorityHigh,
 		MetricName: metricName,
 		Dimensions: metric.Dimensions{
-			"name": r.name,
+			dimensionServerName: r.name,
 		},
 		Value: float64(value),
 	}
@@ -125,7 +125,7 @@ func getMetricRecorderDefaults(name string) metric.Data {
 			Priority:   metric.PriorityHigh,
 			MetricName: MetricHttpConcurrentRequests,
 			Dimensions: metric.Dimensions{
-				"name": name,
+				dimensionServerName: name,
 			},
 			Unit:  metric.UnitCountMaximum,
 			Kind:  metric.KindGauge.Build(),
@@ -135,7 +135,7 @@ func getMetricRecorderDefaults(name string) metric.Data {
 			Priority:   metric.PriorityHigh,
 			MetricName: MetricHttpOpenConnections,
 			Dimensions: metric.Dimensions{
-				"name": name,
+				dimensionServerName: name,
 			},
 			Unit:  metric.UnitCountMaximum,
 			Kind:  metric.KindGauge.Build(),

@@ -119,7 +119,7 @@ func runTestCaseHttpserver(s suite.TestingSuite, testCase func(suite suite.Testi
 		configOverrides := []cfg.Option{
 			cfg.WithConfigMap(map[string]any{
 				"httpserver": map[string]any{
-					"default": map[string]any{
+					defaultServerName: map[string]any{
 						"port": "0",
 					},
 				},
@@ -152,7 +152,7 @@ func runTestCaseHttpserver(s suite.TestingSuite, testCase func(suite suite.Testi
 					var err error
 					var module kernel.Module
 
-					if module, err = NewServer("default", routerFactory, serverOptions...)(ctx, config, logger); err != nil {
+					if module, err = NewServer(defaultServerName, routerFactory, serverOptions...)(ctx, config, logger); err != nil {
 						return nil, fmt.Errorf("failed to create test http server: %w", err)
 					}
 

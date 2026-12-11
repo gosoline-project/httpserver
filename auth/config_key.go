@@ -53,7 +53,7 @@ func NewConfigKeyHandler(config cfg.Config, logger log.Logger, name string, prov
 			err = fmt.Errorf("the api key wasn't valid nor was there an error")
 		}
 
-		ginCtx.JSON(http.StatusUnauthorized, gin.H{"err": err.Error()})
+		ginCtx.JSON(http.StatusUnauthorized, gin.H{errorResponseKey: err.Error()})
 		ginCtx.Abort()
 	}, nil
 }

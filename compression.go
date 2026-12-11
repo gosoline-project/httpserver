@@ -10,6 +10,8 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+const defaultCompressionLevel = "default"
+
 func configureCompression(settings CompressionSettings) ([]gin.HandlerFunc, error) {
 	var err error
 	var level int
@@ -56,7 +58,7 @@ func parseLevel(level string) (int, error) {
 	switch level {
 	case "none":
 		return gzip.NoCompression, nil
-	case "default":
+	case defaultCompressionLevel:
 		return gzip.DefaultCompression, nil
 	case "best":
 		return gzip.BestCompression, nil
