@@ -82,7 +82,6 @@ func NewServerWithSettings(_ context.Context, name string, definer RouterFactory
 		var (
 			err                 error
 			tracingInstrumentor tracing.Instrumentor
-			definitionList      []Definition
 			router              *gin.Engine
 		)
 
@@ -91,7 +90,7 @@ func NewServerWithSettings(_ context.Context, name string, definer RouterFactory
 		}
 
 		metricRecorder := newServerMetricRecorder(name)
-		metricMiddleware, setupMetricMiddleware := NewMetricMiddleware(name, metricRecorder)
+		metricMiddleware := NewMetricMiddleware(name, metricRecorder)
 
 		if router, err = createRouter(ctx, name, config, logger, settings, serverOpts, metricMiddleware); err != nil {
 			return nil, fmt.Errorf("could not create router: %w", err)
@@ -102,11 +101,9 @@ func NewServerWithSettings(_ context.Context, name string, definer RouterFactory
 			return nil, fmt.Errorf("could not define routes: %w", err)
 		}
 
-		if definitionList, err = buildRouter(ctx, config, logger, settings, definitions, router); err != nil {
+		if err = buildRouter(ctx, config, logger, settings, definitions, router); err != nil {
 			return nil, fmt.Errorf("could not build router: %w", err)
 		}
-
-		setupMetricMiddleware(definitionList)
 
 		if err = appendMetadata(ctx, name, router); err != nil {
 			return nil, fmt.Errorf("can not append metadata: %w", err)
