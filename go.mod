@@ -10,7 +10,7 @@ require (
 	github.com/go-resty/resty/v2 v2.7.1-0.20230308051516-1578007c3c8d
 	github.com/golang-jwt/jwt/v5 v5.3.0
 	github.com/hashicorp/go-multierror v1.1.1
-	github.com/justtrackio/gosoline v0.71.0
+	github.com/justtrackio/gosoline v0.71.4-0.20261211071134-a4ff4f6cacb1
 	github.com/quic-go/quic-go v0.59.1
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.70.0

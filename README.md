@@ -187,12 +187,12 @@ func (h *Handler) HandleErr(ctx context.Context) (httpserver.Response, error) {
 
 Run:
 ```bash
-go run ./examples/http-bind
+(cd examples/http-bind && go run .)
 ```
 
 Sample request:
 ```bash
-curl -X POST -H 'Content-Type: application/json' localhost:8080/a -d '{"id":1,"name":"alice"}'
+curl -X POST -H 'Content-Type: application/json' localhost:8088/a -d '{"id":1,"name":"alice"}'
 ```
 
 ## Binding
@@ -429,6 +429,12 @@ r.Use(httpserver.ErrorMiddleware())
 r.Use(httpserver.RecoveryWithSentry(logger))
 ```
 
+`NewMetricMiddleware` returns only a `gin.HandlerFunc`. It does not have a
+route setup hook or register default metrics. The middleware emits metrics
+for observed requests only. The server still emits measured gauge values,
+including zeros. The standalone server uses `metric.NewWriter(namespace)`,
+the writer API from [Gosoline PR #1459](https://github.com/justtrackio/gosoline/pull/1459).
+
 ### IP location logging
 
 The http server will enrich `client_ip` with `client_ip_country` and `client_ip_city` using a named gosoline IP reader:
@@ -501,8 +507,8 @@ Pull requests welcome. Please include tests for new functionality and keep chang
 
 ## Mock generation
 
-Run `mise exec -- go generate -run mockery ./...` from the repository root to regenerate mocks using the single `.mockery.yml` package configuration (`all: true`, recursive).
-The full command, `mise exec -- go generate ./...`, also runs the existing protobuf directive and writes outside this checkout to `../suite/testdata`; use it only when that location is intended.
+Run `mise exec -- mockery` from the repository root to regenerate all configured mocks using the project-pinned Mockery CLI and `.mockery.yml`.
+Run `mise exec -- go generate ./...` separately only when the protobuf output location is intended; its existing directive writes to `../suite/testdata`.
 
 ## License
 
