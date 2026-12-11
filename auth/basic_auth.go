@@ -53,7 +53,7 @@ func NewBasicAuthHandler(config cfg.Config, logger log.Logger, name string) (gin
 		}
 
 		ginCtx.Header(httpserver.HeaderWWWAuthenticate, fmt.Sprintf(httpserver.HeaderValueBasicRealmFormat, appId.Name))
-		ginCtx.JSON(http.StatusUnauthorized, gin.H{"err": err.Error()})
+		ginCtx.JSON(http.StatusUnauthorized, gin.H{errorResponseKey: err.Error()})
 		ginCtx.Abort()
 	}, nil
 }

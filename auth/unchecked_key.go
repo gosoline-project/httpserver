@@ -28,7 +28,7 @@ func NewUncheckedKeyHandler(config cfg.Config, logger log.Logger, provider ApiKe
 			err = fmt.Errorf("the api key wasn't valid nor was there an error")
 		}
 
-		ginCtx.JSON(http.StatusUnauthorized, gin.H{"err": err.Error()})
+		ginCtx.JSON(http.StatusUnauthorized, gin.H{errorResponseKey: err.Error()})
 		ginCtx.Abort()
 	}
 }

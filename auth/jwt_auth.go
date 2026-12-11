@@ -42,7 +42,7 @@ func NewJwtAuthHandler(config cfg.Config, name string) (gin.HandlerFunc, error) 
 			err = fmt.Errorf("the user jwt token isn't valid nor was there an error")
 		}
 
-		ginCtx.JSON(http.StatusUnauthorized, gin.H{"err": err.Error()})
+		ginCtx.JSON(http.StatusUnauthorized, gin.H{errorResponseKey: err.Error()})
 		ginCtx.Abort()
 	}, nil
 }

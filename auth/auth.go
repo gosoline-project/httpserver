@@ -11,6 +11,8 @@ import (
 
 const Anonymous = "anon"
 
+const errorResponseKey = "err"
+
 type Authenticator interface {
 	IsValid(ginCtx *gin.Context) (bool, error)
 }

@@ -111,7 +111,7 @@ func NewTokenBearerHandlerWithInterfaces(auth Authenticator) gin.HandlerFunc {
 			err = fmt.Errorf("the token wasn't valid nor was there an error")
 		}
 
-		ginCtx.JSON(http.StatusUnauthorized, gin.H{"err": err.Error()})
+		ginCtx.JSON(http.StatusUnauthorized, gin.H{errorResponseKey: err.Error()})
 		ginCtx.Abort()
 	}
 }

@@ -7,11 +7,13 @@ import (
 	"github.com/justtrackio/gosoline/pkg/exec"
 )
 
+const defaultServerName = "default"
+
 // RunDefaultServer starts an application with a single HTTP server named "default".
 func RunDefaultServer(routerFactory RouterFactory, options ...application.Option) {
 	RunServers(
 		map[string]ServerDefinition{
-			"default": {
+			defaultServerName: {
 				RouterFactory: routerFactory,
 				Options:       nil,
 			},
